@@ -1,0 +1,165 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 1rem 0 2rem; }
+.tier { margin-bottom: 1.5rem; }
+.tier-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tier-label { font-size: 11px; font-weight: 500; letter-spacing: .07em; padding: 3px 10px; border-radius: 20px; }
+.t-quick { background: #ECF3EE; color: #1E4A30; }
+.t-medium { background: #E8F4FD; color: #0E4870; }
+.t-advanced { background: #EFF1F5; color: #2E3D52; }
+.tier-desc { font-size: 11px; color: var(--color-text-secondary); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.feat-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: border-color .15s; }
+.feat-card:hover { border-color: var(--color-border-secondary); }
+.feat-card.selected { border-color: #2196D4; background: #E8F4FD; }
+.feat-card.selected .feat-name { color: #0E4870; }
+.feat-card.selected .feat-desc { color: #1A6FA0; }
+.feat-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; font-size: 14px; }
+.i-green { background: #ECF3EE; }
+.i-blue { background: #E8F4FD; }
+.i-slate { background: #EFF1F5; }
+.feat-name { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+.feat-desc { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+.feat-tag { display: inline-block; font-size: 9px; padding: 2px 6px; border-radius: 8px; margin-top: 6px; font-weight: 500; }
+.t-assignment { background: #FAEEDA; color: #633806; }
+.t-bonus { background: #ECF3EE; color: #264832; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1.5rem 0; }
+.selected-panel { background: var(--color-background-secondary); border-radius: 10px; padding: 14px; margin-top: 1rem; display: none; }
+.selected-panel.visible { display: block; }
+.sp-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.sp-body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
+.sp-pkg { font-size: 11px; font-family: var(--font-mono); background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 6px; padding: 4px 8px; margin-top: 8px; display: inline-block; color: var(--color-text-primary); }
+</style>
+
+<div class="wrap">
+
+<div class="tier">
+  <div class="tier-header">
+    <span class="tier-label t-quick">Quick wins — 1 to 2 days</span>
+    <span class="tier-desc">Already in your assignment scope</span>
+  </div>
+  <div class="grid">
+    <div class="feat-card" onclick="select(this, 'priority', 'Task Priority Levels', 'Add High / Medium / Low priority to each task. Show a coloured left border on the card (red/amber/slate). Sort list by priority by default. One extra column in Supabase tasks table. Zero new packages needed.', 'assignment', null)">
+      <div class="feat-icon i-green">⚡</div>
+      <div class="feat-name">Priority levels</div>
+      <div class="feat-desc">High / Medium / Low with colour-coded card borders</div>
+      <span class="feat-tag t-assignment">in assignment</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'duedate', 'Due Dates', 'Add an optional due date picker to the AddTask sheet. Show due date as subtitle on task card. Highlight overdue tasks with red-tinted card border and "Overdue" pill. Use date-fns for relative formatting (e.g. "Tomorrow", "3 days ago").', 'assignment', 'date-fns (already in list)')">
+      <div class="feat-icon i-green">📅</div>
+      <div class="feat-name">Due dates</div>
+      <div class="feat-desc">Date picker in add sheet, overdue highlighting</div>
+      <span class="feat-tag t-assignment">in assignment</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'search', 'Search Bar', 'Collapsible search bar in the header (tap icon to expand). Filters task list in real-time against title + description. No API call needed — filter the local tasks array. Animated width expansion using Reanimated.', 'assignment', null)">
+      <div class="feat-icon i-green">🔍</div>
+      <div class="feat-name">Task search</div>
+      <div class="feat-desc">Real-time local search by title or description</div>
+      <span class="feat-tag t-assignment">in assignment</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'count', 'Progress Summary Bar', 'At the top of the home screen show a compact summary: X done / Y total. A thin horizontal bar fills proportionally in sky-400. Purely derived from local task state, no extra API call.', 'bonus', null)">
+      <div class="feat-icon i-blue">📊</div>
+      <div class="feat-name">Progress bar</div>
+      <div class="feat-desc">X of Y tasks done — thin bar at top of list</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="tier">
+  <div class="tier-header">
+    <span class="tier-label t-medium">Medium effort — 2 to 4 days</span>
+    <span class="tier-desc">Meaningful UX additions that stand out in demo</span>
+  </div>
+  <div class="grid">
+    <div class="feat-card" onclick="select(this, 'sort', 'Sort & Filter Sheet', 'Bottom sheet with sort options: Due date / Priority / Created / Status. Filter toggles for status and priority. Persist selection in AsyncStorage so it survives app restart. Great for showing architecture skills.', 'bonus', '@react-native-async-storage/async-storage (already installed)')">
+      <div class="feat-icon i-blue">⚙️</div>
+      <div class="feat-name">Sort & filter</div>
+      <div class="feat-desc">Sort by due date / priority, filter by status</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'swipedelete', 'Swipe to Delete', 'Swipe left fully to reveal a red Delete action. Show confirmation bottom sheet before deleting. Optimistic delete with undo snackbar (3s window). Uses Swipeable from gesture-handler — no extra install.', 'assignment', 'react-native-gesture-handler (already installed)')">
+      <div class="feat-icon i-blue">🗑️</div>
+      <div class="feat-name">Swipe to delete</div>
+      <div class="feat-desc">Full left swipe → delete with undo snackbar</div>
+      <span class="feat-tag t-assignment">in assignment</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'edit', 'Edit Task', 'Tap a task card to open the same AddTaskSheet pre-filled with existing data. Update on submit. Reuses the same component — just pass an optional task prop and switch "Add" to "Update" mode.', 'assignment', null)">
+      <div class="feat-icon i-blue">✏️</div>
+      <div class="feat-name">Edit task</div>
+      <div class="feat-desc">Tap card to open pre-filled edit sheet</div>
+      <span class="feat-tag t-assignment">in assignment</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'notif', 'Local Notifications', 'Schedule a local notification when a due date is set. "Review PR #42 is due today" fires at 9am on the due date. Uses notifee — best maintained option for RN CLI. Great demo moment.', 'bonus', 'notifee')">
+      <div class="feat-icon i-blue">🔔</div>
+      <div class="feat-name">Due date reminders</div>
+      <div class="feat-desc">Local notification on task due date</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="tier">
+  <div class="tier-header">
+    <span class="tier-label t-advanced">Advanced — 4+ days</span>
+    <span class="tier-desc">Impressive optional features that go beyond the brief</span>
+  </div>
+  <div class="grid">
+    <div class="feat-card" onclick="select(this, 'offline', 'Offline-First Cache', 'Cache tasks to AsyncStorage on every fetch. Show cached data immediately on load, then refresh in background. Show a subtle "Offline" banner when NetInfo detects no connection. Mutations queue and sync when back online.', 'bonus', '@react-native-community/netinfo')">
+      <div class="feat-icon i-slate">📶</div>
+      <div class="feat-name">Offline mode</div>
+      <div class="feat-desc">Cache tasks locally, sync when back online</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'realtime', 'Supabase Realtime', 'Subscribe to the tasks table using Supabase Realtime. Task changes made on another device appear instantly — no pull-to-refresh needed. Great for showing Supabase depth. Uses the JS client you already have.', 'bonus', '@supabase/supabase-js (already installed)')">
+      <div class="feat-icon i-slate">⚡</div>
+      <div class="feat-name">Realtime sync</div>
+      <div class="feat-desc">Live task updates via Supabase Realtime</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'darkmode', 'Dark / Light Mode Toggle', 'useColorScheme hook detects system preference. Store manual override in AsyncStorage. Toggle in a Profile/Settings screen. NativeWind v4 dark: prefix handles most of it — mainly swap hardcoded colors.', 'bonus', null)">
+      <div class="feat-icon i-slate">🌙</div>
+      <div class="feat-name">Dark / light mode</div>
+      <div class="feat-desc">System-aware with manual override toggle</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+    <div class="feat-card" onclick="select(this, 'stats', 'Stats / Insights Screen', 'A second tab showing: tasks completed this week, completion rate by day (bar chart), most productive day, current streak. All derived from created_at + updated_at columns in Supabase. Visual impact in demo.', 'bonus', 'react-native-gifted-charts or victory-native')">
+      <div class="feat-icon i-slate">📈</div>
+      <div class="feat-name">Stats screen</div>
+      <div class="feat-desc">Weekly completion chart, streaks, insights</div>
+      <span class="feat-tag t-bonus">bonus</span>
+    </div>
+  </div>
+</div>
+
+<div class="selected-panel" id="detail-panel">
+  <div class="sp-title" id="d-title"></div>
+  <div class="sp-body" id="d-body"></div>
+  <div id="d-pkg"></div>
+</div>
+
+</div>
+
+<script>
+let current = null;
+function select(el, id, title, body, tag, pkg) {
+  if (current === el) {
+    el.classList.remove('selected');
+    document.getElementById('detail-panel').classList.remove('visible');
+    current = null; return;
+  }
+  document.querySelectorAll('.feat-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  current = el;
+  document.getElementById('d-title').textContent = title;
+  document.getElementById('d-body').textContent = body;
+  const pkgEl = document.getElementById('d-pkg');
+  pkgEl.innerHTML = pkg ? '<span class="sp-pkg">npm install ' + pkg + '</span>' : '';
+  document.getElementById('detail-panel').classList.add('visible');
+}
+</script>
